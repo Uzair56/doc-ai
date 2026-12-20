@@ -7,8 +7,8 @@ LABELS = json.loads(Path("data/labels.json").read_text(encoding="utf-8"))
 
 
 def test_text_contains_supplier_number_and_total():
-    for filename, truth in LABELS.items():
+    for filename, expected_data in LABELS.items():
         text = extract_text(Path("data/samples") / filename)
-        assert truth["supplier"] in text
-        assert truth["invoice_number"] in text
-        assert f"{truth['total']:,.2f}" in text
+        assert expected_data["supplier"] in text
+        assert expected_data["invoice_number"] in text
+        assert f"{expected_data['total']:,.2f}" in text
