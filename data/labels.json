@@ -1,0 +1,162 @@
+{
+  "invoice_01.pdf": {
+    "supplier": "Pennine Print & Copy",
+    "invoice_number": "INV-4657",
+    "date": "2026-03-13",
+    "net_total": 135.0,
+    "vat": 27.0,
+    "total": 162.0
+  },
+  "invoice_02.pdf": {
+    "supplier": "Steel City Couriers",
+    "invoice_number": "INV-1520",
+    "date": "2026-01-16",
+    "net_total": 600.0,
+    "vat": 120.0,
+    "total": 720.0
+  },
+  "invoice_03.pdf": {
+    "supplier": "Millstone Office Supplies",
+    "invoice_number": "INV-1434",
+    "date": "2026-10-15",
+    "net_total": 30.0,
+    "vat": 6.0,
+    "total": 36.0
+  },
+  "invoice_04.pdf": {
+    "supplier": "Harbour Lane Catering",
+    "invoice_number": "INV-1106",
+    "date": "2026-03-23",
+    "net_total": 730.0,
+    "vat": 146.0,
+    "total": 876.0
+  },
+  "invoice_05.pdf": {
+    "supplier": "Brightside Cleaning Services",
+    "invoice_number": "INV-6881",
+    "date": "2026-06-26",
+    "net_total": 1065.0,
+    "vat": 213.0,
+    "total": 1278.0
+  },
+  "invoice_06.pdf": {
+    "supplier": "Brightside Cleaning Services",
+    "invoice_number": "INV-5803",
+    "date": "2026-11-18",
+    "net_total": 380.0,
+    "vat": 76.0,
+    "total": 456.0
+  },
+  "invoice_07.pdf": {
+    "supplier": "Brightside Cleaning Services",
+    "invoice_number": "INV-4814",
+    "date": "2026-02-21",
+    "net_total": 340.0,
+    "vat": 68.0,
+    "total": 408.0
+  },
+  "invoice_08.pdf": {
+    "supplier": "Harbour Lane Catering",
+    "invoice_number": "INV-2169",
+    "date": "2026-11-08",
+    "net_total": 610.0,
+    "vat": 122.0,
+    "total": 732.0
+  },
+  "invoice_09.pdf": {
+    "supplier": "Harbour Lane Catering",
+    "invoice_number": "INV-4598",
+    "date": "2026-06-16",
+    "net_total": 540.0,
+    "vat": 108.0,
+    "total": 648.0
+  },
+  "invoice_10.pdf": {
+    "supplier": "Oakridge Electrical Ltd",
+    "invoice_number": "INV-7572",
+    "date": "2026-05-18",
+    "net_total": 15.0,
+    "vat": 3.0,
+    "total": 18.0
+  },
+  "invoice_11.pdf": {
+    "supplier": "Oakridge Electrical Ltd",
+    "invoice_number": "INV-4483",
+    "date": "2026-09-13",
+    "net_total": 75.0,
+    "vat": 15.0,
+    "total": 90.0
+  },
+  "invoice_12.pdf": {
+    "supplier": "Tidewater IT Support",
+    "invoice_number": "INV-8019",
+    "date": "2026-10-26",
+    "net_total": 1297.5,
+    "vat": 259.5,
+    "total": 1557.0
+  },
+  "invoice_13.pdf": {
+    "supplier": "Calder Valley Timber",
+    "invoice_number": "INV-3621",
+    "date": "2026-08-05",
+    "net_total": 612.5,
+    "vat": 122.5,
+    "total": 735.0
+  },
+  "invoice_14.pdf": {
+    "supplier": "Tidewater IT Support",
+    "invoice_number": "INV-8668",
+    "date": "2026-09-28",
+    "net_total": 130.0,
+    "vat": 26.0,
+    "total": 156.0
+  },
+  "invoice_15.pdf": {
+    "supplier": "Oakridge Electrical Ltd",
+    "invoice_number": "INV-2827",
+    "date": "2026-05-31",
+    "net_total": 617.5,
+    "vat": 123.5,
+    "total": 741.0
+  },
+  "invoice_16.pdf": {
+    "supplier": "Harbour Lane Catering",
+    "invoice_number": "INV-9317",
+    "date": "2026-11-08",
+    "net_total": 705.0,
+    "vat": 141.0,
+    "total": 846.0
+  },
+  "invoice_17.pdf": {
+    "supplier": "Millstone Office Supplies",
+    "invoice_number": "INV-1009",
+    "date": "2026-11-03",
+    "net_total": 870.0,
+    "vat": 174.0,
+    "total": 1044.0
+  },
+  "invoice_18.pdf": {
+    "supplier": "Northfield Plumbing Ltd",
+    "invoice_number": "INV-4946",
+    "date": "2026-10-18",
+    "net_total": 650.0,
+    "vat": 130.0,
+    "total": 780.0
+  },
+  "invoice_19.pdf": {
+    "supplier": "Brightside Cleaning Services",
+    "invoice_number": "INV-9727",
+    "date": "2026-03-06",
+    "net_total": 480.0,
+    "vat": 96.0,
+    "total": 576.0
+  },
+  "invoice_20.pdf": {
+    "supplier": "Millstone Office Supplies",
+    "invoice_number": "INV-7932",
+    "date": "2026-04-19",
+    "net_total": 540.0,
+    "vat": 108.0,
+    "total": 648.0
+  }
+}
