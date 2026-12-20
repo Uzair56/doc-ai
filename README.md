@@ -17,7 +17,7 @@ Small businesses manually type invoice details (supplier, date, total, VAT) into
 ## Progress
 - [x] FastAPI skeleton with `/health` endpoint
 - [x] Project structure and first test
-- [ ] Docker
+- [x] Docker
 - [ ] Sample documents and labels
 - [ ] PDF text extraction
 - [ ] OCR for scans
