@@ -4,7 +4,7 @@ from pathlib import Path
 import docx
 import pdfplumber
 import pytesseract
-from PIL import Image, ImageOps
+from PIL import Image, ImageOps, ImageFilter
 
 from app import config
 from app.services.pdf_parser import extract_text
@@ -15,11 +15,20 @@ if config.TESSERACT_CMD:
 IMAGE_TYPES = {".png", ".jpg", ".jpeg", ".webp", ".tif", ".tiff", ".bmp"}
 MIN_PDF_TEXT_CHARS = 20
 MAX_OCR_PAGES = 10
+MIN_OCR_WIDTH = 2000
 
 
 class UnsupportedDocumentError(Exception):
     pass
 
+
+def _prepare_for_ocr(image):
+    image = ImageOps.exif_transpose(image).convert("L")
+    if image.width < MIN_OCR_WIDTH:
+        scale = MIN_OCR_WIDTH / image.width
+        image = image.resize((MIN_OCR_WIDTH, round(image.height * scale)), Image.LANCZOS)
+    image = ImageOps.autocontrast(image)
+    return image
 
 def read_document(data: bytes, filename: str) -> str:
     suffix = Path(filename).suffix.lower()
@@ -51,8 +60,7 @@ def _ocr_pdf(data: bytes) -> str:
 
 
 def _ocr_image(image: Image.Image) -> str:
-    image = ImageOps.exif_transpose(image)
-    image = ImageOps.grayscale(image)
+    image = _prepare_for_ocr(image)
     return pytesseract.image_to_string(image).strip()
 
 
