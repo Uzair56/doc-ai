@@ -22,12 +22,15 @@ def extract_invoice(text: str, client: OpenAI | None = None, max_retries: int = 
         {"role": "user", "content": text},
     ]
     last_error = None
+    options = {}
+    if config.LLM_TEMPERATURE:
+        options["temperature"] = float(config.LLM_TEMPERATURE)
     for _ in range(max_retries + 1):
         response = client.chat.completions.create(
             model=config.LLM_MODEL,
             messages=messages,
             response_format={"type": "json_object"},
-            temperature=0,
+            **options
         )
         reply = response.choices[0].message.content
         try:

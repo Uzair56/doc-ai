@@ -1,0 +1,14 @@
+{
+  "model": "gpt-6-luna",
+  "documents": 20,
+  "failed": 0,
+  "seconds_per_document": 1.5,
+  "accuracy": {
+    "supplier": 1.0,
+    "invoice_number": 1.0,
+    "date": 1.0,
+    "net_total": 1.0,
+    "vat": 1.0,
+    "total": 1.0
+  }
+}
