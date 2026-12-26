@@ -17,7 +17,7 @@ def get_client() -> OpenAI:
     return OpenAI(base_url=config.LLM_BASE_URL, api_key=config.LLM_API_KEY)
 
 
-def _run(messages: list, client: OpenAI | None, max_retries: int) -> Invoice:
+def _run(messages: list, client: OpenAI | None, max_retries: int, model: str | None = None) -> Invoice:
     client = client or get_client()
     last_error = None
     options = {}
@@ -25,7 +25,7 @@ def _run(messages: list, client: OpenAI | None, max_retries: int) -> Invoice:
         options["temperature"] = float(config.LLM_TEMPERATURE)
     for _ in range(max_retries + 1):
         response = client.chat.completions.create(
-            model=config.LLM_MODEL,
+            model=model or config.LLM_MODEL,
             messages=messages,
             response_format={"type": "json_object"},
             **options
@@ -66,4 +66,4 @@ def extract_invoice_from_image(
             ],
         },
     ]
-    return _run(messages, client, max_retries)
+    return _run(messages, client, max_retries, model=config.VISION_MODEL)
