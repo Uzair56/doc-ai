@@ -125,7 +125,7 @@ docker build -t doc-ai .          # container image
 - [x] Upload endpoint
 - [x] Evaluation script, Ollama and OpenAI comparison
 - [ ] Harder test set (messy layouts, credit notes, missing VAT)
-- [ ] OCR for scans and photos
+- [x] OCR for scans and photos
 - [ ] Line items
 - [ ] Confidence flags and review screen
 - [ ] Export (CSV, accounting software)
