@@ -4,6 +4,8 @@ from pydantic import ValidationError
 from app import config
 from app.schemas.invoice import Invoice
 
+import base64
+
 SYSTEM_PROMPT = """You extract data from invoices.
 Reply with a single JSON object and nothing else.
 Fields: supplier (string), invoice_number (string), date (YYYY-MM-DD),
@@ -15,12 +17,8 @@ def get_client() -> OpenAI:
     return OpenAI(base_url=config.LLM_BASE_URL, api_key=config.LLM_API_KEY)
 
 
-def extract_invoice(text: str, client: OpenAI | None = None, max_retries: int = 1) -> Invoice:
+def _run(messages: list, client: OpenAI | None, max_retries: int) -> Invoice:
     client = client or get_client()
-    messages = [
-        {"role": "system", "content": SYSTEM_PROMPT},
-        {"role": "user", "content": text},
-    ]
     last_error = None
     options = {}
     if config.LLM_TEMPERATURE:
@@ -43,3 +41,29 @@ def extract_invoice(text: str, client: OpenAI | None = None, max_retries: int = 
                 "content": f"That was invalid: {error}. Reply with the corrected JSON only.",
             })
     raise last_error
+
+
+def extract_invoice(text: str, client: OpenAI | None = None, max_retries: int = 1) -> Invoice:
+    messages = [
+        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "user", "content": text},
+    ]
+    return _run(messages, client, max_retries)
+
+
+def extract_invoice_from_image(
+    data: bytes, mime_type: str, client: OpenAI | None = None, max_retries: int = 1
+) -> Invoice:
+    encoded = base64.b64encode(data).decode("ascii")
+    messages = [
+        {"role": "system", "content": SYSTEM_PROMPT},
+        {
+            "role": "user",
+            "content": [
+                {"type": "text", "text": "Extract the invoice fields from this image."},
+                {"type": "image_url", "image_url": {"url": f"data:{mime_type};base64,{encoded}"}},
+                
+            ],
+        },
+    ]
+    return _run(messages, client, max_retries)
