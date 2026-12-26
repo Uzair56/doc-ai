@@ -7,10 +7,13 @@ from pydantic import ValidationError
 
 from app import config
 from app.services.document_reader import read_document
-from app.services.extractor import extract_invoice
+from app.services.extractor import extract_invoice, extract_invoice_from_image
 
 FIELDS = ["supplier", "invoice_number", "date", "net_total", "vat", "total"]
 MONEY_FIELDS = {"net_total", "vat", "total"}
+
+
+MIME_TYPES = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png"}
 
 
 def is_correct(field, predicted, expected):
@@ -30,9 +33,11 @@ def main():
     parser = argparse.ArgumentParser(description="Score invoice extraction.")
     parser.add_argument("--folder", default="data/samples", help="folder with the documents")
     parser.add_argument("--limit", type=int, default=None, help="only the first N documents")
+    parser.add_argument("--vision", action="store_true", help="send images straight to the model")
     args = parser.parse_args()
 
     folder = Path(args.folder)
+    label = folder.name + ("+vision" if args.vision else "")
     labels = json.loads(Path("data/labels.json").read_text(encoding="utf-8"))
     items = list(labels.items())[: args.limit]
 
@@ -47,14 +52,17 @@ def main():
             print(f"{label_name}: no matching file in {folder}")
             continue
 
-        text = read_document(path.read_bytes(), path.name)
-        if not text:
-            failed += 1
-            print(f"{path.name}: FAILED (no text found)")
-            continue
-
+        mime = MIME_TYPES.get(path.suffix.lower())
         try:
-            invoice = extract_invoice(text)
+            if args.vision and mime:
+                invoice = extract_invoice_from_image(path.read_bytes(), mime)
+            else:
+                text = read_document(path.read_bytes(), path.name)
+                if not text:
+                    failed += 1
+                    print(f"{path.name}: FAILED (no text found)")
+                    continue
+                invoice = extract_invoice(text)
         except ValidationError as error:
             failed += 1
             print(f"{path.name}: FAILED ({str(error)[:150]})")
@@ -69,7 +77,7 @@ def main():
 
     seconds = time.time() - started
     total = len(items)
-    print(f"\nModel: {config.LLM_MODEL} | Set: {folder.name}")
+    print(f"\nModel: {config.LLM_MODEL} | Set: {label}")
     print(f"Documents: {total} | failed: {failed} | {seconds / total:.1f}s per document")
     accuracy = {}
     for field in FIELDS:
@@ -78,14 +86,14 @@ def main():
 
     result = {
         "model": config.LLM_MODEL,
-        "folder": folder.name,
+        "folder": label,
         "documents": total,
         "failed": failed,
         "seconds_per_document": round(seconds / total, 1),
         "accuracy": accuracy,
     }
     name = config.LLM_MODEL.replace(":", "_").replace("/", "_")
-    Path(f"evals/results_{name}_{folder.name}.json").write_text(
+    Path(f"evals/results_{name}_{label}.json").write_text(
         json.dumps(result, indent=2), encoding="utf-8"
     )
 

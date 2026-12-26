@@ -10,6 +10,7 @@ SOURCE = Path("data/samples")
 LEVELS = {
     "scans_light": {"angle": 1.0, "blur": 0.0, "contrast": 1.0, "dpi": 150, "quality": 85},
     "photos_rough": {"angle": 3.0, "blur": 1.2, "contrast": 0.7, "dpi": 100, "quality": 40},
+    "photos_phone": {"angle": 3.0, "blur": 0.8, "contrast": 0.8, "dpi": 200, "quality": 60},
 }
 
 for name, level in LEVELS.items():

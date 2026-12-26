@@ -16,6 +16,7 @@ IMAGE_TYPES = {".png", ".jpg", ".jpeg", ".webp", ".tif", ".tiff", ".bmp"}
 MIN_PDF_TEXT_CHARS = 20
 MAX_OCR_PAGES = 10
 MIN_OCR_WIDTH = 2000
+OCR_CONFIG = "--psm 6"
 
 
 class UnsupportedDocumentError(Exception):
@@ -61,7 +62,7 @@ def _ocr_pdf(data: bytes) -> str:
 
 def _ocr_image(image: Image.Image) -> str:
     image = _prepare_for_ocr(image)
-    return pytesseract.image_to_string(image).strip()
+    return pytesseract.image_to_string(image, config=OCR_CONFIG).strip()
 
 
 def _read_docx(data: bytes) -> str:
