@@ -26,6 +26,73 @@ Fields: supplier, invoice number, date, net total, VAT, total.
 
 Generate it with `python -m evals.compare`.
 
+
+## Handling bad photos
+
+Clean PDFs are easy. Phone photos are not, so I built test sets to measure how
+the pipeline degrades, instead of trusting a perfect score on clean files.
+
+### Test sets
+
+All sets are generated from the same 20 synthetic invoices, so one set of
+correct answers (`data/labels.json`) scores every set.
+
+| Set | Simulates |
+|---|---|
+| `samples` | Clean digital PDFs |
+| `scans_light` | Tidy scanner: 150 dpi, tilt up to 1 degree |
+| `photos_phone` | Realistic phone photo: 200 dpi, mild blur, tilt up to 3 degrees |
+| `photos_rough` | Stress test: 100 dpi (about 850 px wide), blur, low contrast, heavy JPEG |
+
+Generate them with `python scripts/make_scans.py`.
+
+### Results (gpt-6-luna unless stated, 20 documents per set)
+
+| Set | Method | Invoice no. | Date | Net / VAT / Total | Sec/doc |
+|---|---|---|---|---|---|
+| samples | OCR/text | 100% | 100% | 100% | TBD |
+| scans_light | OCR/text | 100% | 100% | 100% | TBD |
+| photos_phone | OCR/text | TBD | TBD | TBD | TBD |
+| photos_phone | Vision | TBD | TBD | TBD | TBD |
+| photos_rough | OCR/text | 65% | 45% | 65 / 75 / 65% | 4.6 |
+| photos_rough | Vision (luna) | 75-80% | 50-55% | 100% | 2.0 |
+| photos_rough | Vision (gpt-6.1-terra) | 95% | 70% | 100% | 3.3 |
+
+Two runs of the same luna vision test gave slightly different numbers, so
+differences of one or two documents are noise at this sample size.
+
+### What went wrong, and what fixed it
+
+1. **Tesseract's default page mode returned nothing** on tilted, small-text
+   photos. Switching to `--psm 6` (treat the page as one block of text) fixed
+   this: failed documents went from 16 to 0.
+2. **Preprocessing can hurt.** Sharpening and an aggressive contrast cutoff
+   erased text in a test case. I found this by applying each step separately
+   and checking the OCR output after each, then removed both.
+3. **Silent wrong answers.** Early on, empty extractions (`total = 0`,
+   date `0001-01-01`) passed validation because 0 + 0 = 0. I tightened the
+   schema so impossible values are rejected and retried instead of accepted.
+4. **OCR errors can't be repaired downstream.** On blurry photos Tesseract
+   misread digits (for example `1520` as `1620`), and the LLM only sees OCR's
+   text, so no prompt fixes that. Sending the image straight to a vision
+   model raised the amount fields to 100%.
+
+### Known limitations
+
+- Misread digits in the date and invoice number are the main remaining error
+  on very poor photos. Arithmetic checks (net + VAT = total) catch wrong
+  amounts but cannot catch a wrong date or invoice number, so these fields
+  need human review in the product.
+- Vision sends the document to a third-party API. For privacy-sensitive
+  customers, the OCR + local model path stays available.
+- 20 synthetic invoices is a small sample. Real invoices will be messier.
+
+### Planned approach
+
+OCR + text by default (cheaper, can stay on-device), with fallback to vision
+when OCR finds no text or validation fails, and a review screen highlighting
+the date and invoice number.
+
 ## Limitations
 - Synthetic, clean invoices only. Real documents will score lower.
 - Text PDFs only. Scans and photos (OCR) are not supported yet.
@@ -58,7 +125,7 @@ docker build -t doc-ai .          # container image
 - [x] Upload endpoint
 - [x] Evaluation script, Ollama and OpenAI comparison
 - [ ] Harder test set (messy layouts, credit notes, missing VAT)
-- [ ] OCR for scans and photos
+- [x] OCR for scans and photos
 - [ ] Line items
 - [ ] Confidence flags and review screen
 - [ ] Export (CSV, accounting software)

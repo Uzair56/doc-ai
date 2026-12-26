@@ -222,9 +222,7 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-
-#data
-
+#sample data
 data/photos_phone/
-data/photos_scanned/
-data/light_scans/
+data/photos_rough/
+data/scans_light/
