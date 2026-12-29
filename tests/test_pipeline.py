@@ -5,11 +5,13 @@ from app.schemas.invoice import Invoice
 from app.services import pipeline
 
 
-def make_invoice():
-    return Invoice(
+def make_invoice(**changes):
+    values = dict(
         supplier="Acme Ltd", invoice_number="INV-1", date="2026-01-05",
         net_total=100, vat=20, total=120,
     )
+    values.update(changes)
+    return Invoice(**values)
 
 
 def validation_error():
@@ -81,3 +83,26 @@ def test_vision_mode_skips_ocr(calls, monkeypatch):
     result = pipeline.process_upload(b"x", "photo.jpg")
     assert result.method == "vision"
     assert calls == ["vision"]
+
+def test_verify_agreement_has_no_flags(calls, monkeypatch):
+    monkeypatch.setattr(pipeline.config, "IMAGE_MODE", "verify")
+    result = pipeline.process_upload(b"x", "photo.jpg")
+    assert result.method == "both"
+    assert result.needs_review == []
+
+
+def test_verify_flags_disagreement_and_keeps_vision_value(calls, monkeypatch):
+    monkeypatch.setattr(pipeline.config, "IMAGE_MODE", "verify")
+    monkeypatch.setattr(pipeline, "extract_invoice", lambda text: make_invoice(invoice_number="INV-2"))
+    result = pipeline.process_upload(b"x", "photo.jpg")
+    assert result.needs_review == ["invoice_number"]
+    assert result.invoice.invoice_number == "INV-1"
+    assert result.alternatives == {"invoice_number": "INV-2"}
+
+
+def test_verify_flags_everything_when_text_path_fails(calls, monkeypatch):
+    monkeypatch.setattr(pipeline.config, "IMAGE_MODE", "verify")
+    monkeypatch.setattr(pipeline, "extract_invoice", failing_text(calls))
+    result = pipeline.process_upload(b"x", "photo.jpg")
+    assert result.method == "vision"
+    assert set(result.needs_review) == set(pipeline.REVIEW_FIELDS)
