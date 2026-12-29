@@ -1,7 +1,10 @@
+# Test for the health check endpoint.
+
 from fastapi.testclient import TestClient
 
 from app.main import app
 
+# Sends requests to the app directly, without starting a real server.
 client = TestClient(app)
 
 
