@@ -1,29 +1,47 @@
-# Compares two readings of the same invoice to find the fields a human should check.
-
 from app.schemas.invoice import Invoice
 
-# Every field that gets compared.
-REVIEW_FIELDS = ["supplier", "invoice_number", "date", "net_total", "vat", "total"]
-# Amounts are compared as numbers with a small tolerance.
-MONEY_FIELDS = {"net_total", "vat", "total"}
+REVIEW_FIELDS = ["supplier", "invoice_number", "date", "net_total", "vat", "total", "line_items"]
+MONEY_FIELDS = {"net_total", "vat", "total"}  # a set: fast "is it in here?" checks
+LINE_NUMBERS = ("quantity", "unit_price", "amount")  # the numeric parts of a line
 
 
-# Returns the names of the fields where the two invoices differ.
+def _items_match(first, second) -> bool:
+    # The leading underscore marks this as an internal helper, not part of the public API.
+    if len(first) != len(second):
+        return False  # a different number of lines is always a disagreement
+    # zip pairs the lists up: line 1 with line 1, line 2 with line 2, and so on
+    for a, b in zip(first, second):
+        for name in LINE_NUMBERS:
+            if abs(getattr(a, name) - getattr(b, name)) >= 0.005:
+                return False
+    # Descriptions are deliberately not compared. Two readers often word them slightly
+    # differently ("Delivery" vs "Deliverv") and it changes no money, so it would only
+    # create false alarms.
+    return True
+
+
 def fields_that_disagree(first: Invoice, second: Invoice) -> list[str]:
     flagged = []
     for field in REVIEW_FIELDS:
-        # getattr reads a field by its name, e.g. first.supplier.
-        a = getattr(first, field)
+        a = getattr(first, field)   # getattr reads an attribute by its name as a string
         b = getattr(second, field)
-        if field in MONEY_FIELDS:
-            # Decimal numbers are not stored exactly, so allow less than half a penny.
-            same = abs(a - b) < 0.005
+        if field == "line_items":   # lists need their own comparison
+            same = _items_match(a, b)
+        elif field in MONEY_FIELDS:
+            same = abs(a - b) < 0.005   # equal to within half a penny
         elif isinstance(a, str):
-            # Text: ignore upper/lower case and spaces at the ends.
-            same = a.strip().lower() == b.strip().lower()
+            same = a.strip().lower() == b.strip().lower()  # ignore case and edge spaces
         else:
-            # Anything else (the date) must match exactly.
-            same = a == b
+            same = a == b           # the date: must match exactly
         if not same:
             flagged.append(field)
     return flagged
+
+
+def describe_value(invoice: Invoice, field: str) -> str:
+    # Turns a field into readable text for the "alternatives" part of the API response.
+    value = getattr(invoice, field)
+    if field == "line_items":
+        lines = [f"{i.description} {i.quantity} x {i.unit_price} = {i.amount}" for i in value]
+        return "; ".join(lines) or "(none)"  # an empty string is falsy, so "or" supplies a fallback
+    return str(value)

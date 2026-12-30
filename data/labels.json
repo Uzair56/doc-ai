@@ -5,7 +5,15 @@
     "date": "2026-03-13",
     "net_total": 135.0,
     "vat": 27.0,
-    "total": 162.0
+    "total": 162.0,
+    "line_items": [
+      {
+        "description": "Labour (hours)",
+        "quantity": 3,
+        "unit_price": 45.0,
+        "amount": 135.0
+      }
+    ]
   },
   "invoice_02.pdf": {
     "supplier": "Steel City Couriers",
@@ -13,7 +21,15 @@
     "date": "2026-01-16",
     "net_total": 600.0,
     "vat": 120.0,
-    "total": 720.0
+    "total": 720.0,
+    "line_items": [
+      {
+        "description": "Materials",
+        "quantity": 5,
+        "unit_price": 120.0,
+        "amount": 600.0
+      }
+    ]
   },
   "invoice_03.pdf": {
     "supplier": "Millstone Office Supplies",
@@ -21,7 +37,15 @@
     "date": "2026-10-15",
     "net_total": 30.0,
     "vat": 6.0,
-    "total": 36.0
+    "total": 36.0,
+    "line_items": [
+      {
+        "description": "Delivery",
+        "quantity": 2,
+        "unit_price": 15.0,
+        "amount": 30.0
+      }
+    ]
   },
   "invoice_04.pdf": {
     "supplier": "Harbour Lane Catering",
@@ -29,7 +53,21 @@
     "date": "2026-03-23",
     "net_total": 730.0,
     "vat": 146.0,
-    "total": 876.0
+    "total": 876.0,
+    "line_items": [
+      {
+        "description": "Printing",
+        "quantity": 4,
+        "unit_price": 32.5,
+        "amount": 130.0
+      },
+      {
+        "description": "Materials",
+        "quantity": 5,
+        "unit_price": 120.0,
+        "amount": 600.0
+      }
+    ]
   },
   "invoice_05.pdf": {
     "supplier": "Brightside Cleaning Services",
@@ -37,7 +75,33 @@
     "date": "2026-06-26",
     "net_total": 1065.0,
     "vat": 213.0,
-    "total": 1278.0
+    "total": 1278.0,
+    "line_items": [
+      {
+        "description": "Equipment hire",
+        "quantity": 3,
+        "unit_price": 95.0,
+        "amount": 285.0
+      },
+      {
+        "description": "Call-out fee",
+        "quantity": 1,
+        "unit_price": 60.0,
+        "amount": 60.0
+      },
+      {
+        "description": "Materials",
+        "quantity": 1,
+        "unit_price": 120.0,
+        "amount": 120.0
+      },
+      {
+        "description": "Maintenance",
+        "quantity": 4,
+        "unit_price": 150.0,
+        "amount": 600.0
+      }
+    ]
   },
   "invoice_06.pdf": {
     "supplier": "Brightside Cleaning Services",
@@ -45,7 +109,27 @@
     "date": "2026-11-18",
     "net_total": 380.0,
     "vat": 76.0,
-    "total": 456.0
+    "total": 456.0,
+    "line_items": [
+      {
+        "description": "Labour (hours)",
+        "quantity": 5,
+        "unit_price": 45.0,
+        "amount": 225.0
+      },
+      {
+        "description": "Equipment hire",
+        "quantity": 1,
+        "unit_price": 95.0,
+        "amount": 95.0
+      },
+      {
+        "description": "Delivery",
+        "quantity": 4,
+        "unit_price": 15.0,
+        "amount": 60.0
+      }
+    ]
   },
   "invoice_07.pdf": {
     "supplier": "Brightside Cleaning Services",
@@ -53,7 +137,27 @@
     "date": "2026-02-21",
     "net_total": 340.0,
     "vat": 68.0,
-    "total": 408.0
+    "total": 408.0,
+    "line_items": [
+      {
+        "description": "Delivery",
+        "quantity": 1,
+        "unit_price": 15.0,
+        "amount": 15.0
+      },
+      {
+        "description": "Equipment hire",
+        "quantity": 2,
+        "unit_price": 95.0,
+        "amount": 190.0
+      },
+      {
+        "description": "Labour (hours)",
+        "quantity": 3,
+        "unit_price": 45.0,
+        "amount": 135.0
+      }
+    ]
   },
   "invoice_08.pdf": {
     "supplier": "Harbour Lane Catering",
@@ -61,7 +165,33 @@
     "date": "2026-11-08",
     "net_total": 610.0,
     "vat": 122.0,
-    "total": 732.0
+    "total": 732.0,
+    "line_items": [
+      {
+        "description": "Consultation",
+        "quantity": 2,
+        "unit_price": 80.0,
+        "amount": 160.0
+      },
+      {
+        "description": "Delivery",
+        "quantity": 3,
+        "unit_price": 15.0,
+        "amount": 45.0
+      },
+      {
+        "description": "Equipment hire",
+        "quantity": 3,
+        "unit_price": 95.0,
+        "amount": 285.0
+      },
+      {
+        "description": "Call-out fee",
+        "quantity": 2,
+        "unit_price": 60.0,
+        "amount": 120.0
+      }
+    ]
   },
   "invoice_09.pdf": {
     "supplier": "Harbour Lane Catering",
@@ -69,7 +199,21 @@
     "date": "2026-06-16",
     "net_total": 540.0,
     "vat": 108.0,
-    "total": 648.0
+    "total": 648.0,
+    "line_items": [
+      {
+        "description": "Delivery",
+        "quantity": 4,
+        "unit_price": 15.0,
+        "amount": 60.0
+      },
+      {
+        "description": "Materials",
+        "quantity": 4,
+        "unit_price": 120.0,
+        "amount": 480.0
+      }
+    ]
   },
   "invoice_10.pdf": {
     "supplier": "Oakridge Electrical Ltd",
@@ -77,7 +221,15 @@
     "date": "2026-05-18",
     "net_total": 15.0,
     "vat": 3.0,
-    "total": 18.0
+    "total": 18.0,
+    "line_items": [
+      {
+        "description": "Delivery",
+        "quantity": 1,
+        "unit_price": 15.0,
+        "amount": 15.0
+      }
+    ]
   },
   "invoice_11.pdf": {
     "supplier": "Oakridge Electrical Ltd",
@@ -85,7 +237,15 @@
     "date": "2026-09-13",
     "net_total": 75.0,
     "vat": 15.0,
-    "total": 90.0
+    "total": 90.0,
+    "line_items": [
+      {
+        "description": "Delivery",
+        "quantity": 5,
+        "unit_price": 15.0,
+        "amount": 75.0
+      }
+    ]
   },
   "invoice_12.pdf": {
     "supplier": "Tidewater IT Support",
@@ -93,7 +253,33 @@
     "date": "2026-10-26",
     "net_total": 1297.5,
     "vat": 259.5,
-    "total": 1557.0
+    "total": 1557.0,
+    "line_items": [
+      {
+        "description": "Maintenance",
+        "quantity": 2,
+        "unit_price": 150.0,
+        "amount": 300.0
+      },
+      {
+        "description": "Materials",
+        "quantity": 5,
+        "unit_price": 120.0,
+        "amount": 600.0
+      },
+      {
+        "description": "Call-out fee",
+        "quantity": 5,
+        "unit_price": 60.0,
+        "amount": 300.0
+      },
+      {
+        "description": "Printing",
+        "quantity": 3,
+        "unit_price": 32.5,
+        "amount": 97.5
+      }
+    ]
   },
   "invoice_13.pdf": {
     "supplier": "Calder Valley Timber",
@@ -101,7 +287,33 @@
     "date": "2026-08-05",
     "net_total": 612.5,
     "vat": 122.5,
-    "total": 735.0
+    "total": 735.0,
+    "line_items": [
+      {
+        "description": "Equipment hire",
+        "quantity": 4,
+        "unit_price": 95.0,
+        "amount": 380.0
+      },
+      {
+        "description": "Materials",
+        "quantity": 1,
+        "unit_price": 120.0,
+        "amount": 120.0
+      },
+      {
+        "description": "Printing",
+        "quantity": 1,
+        "unit_price": 32.5,
+        "amount": 32.5
+      },
+      {
+        "description": "Consultation",
+        "quantity": 1,
+        "unit_price": 80.0,
+        "amount": 80.0
+      }
+    ]
   },
   "invoice_14.pdf": {
     "supplier": "Tidewater IT Support",
@@ -109,7 +321,15 @@
     "date": "2026-09-28",
     "net_total": 130.0,
     "vat": 26.0,
-    "total": 156.0
+    "total": 156.0,
+    "line_items": [
+      {
+        "description": "Printing",
+        "quantity": 4,
+        "unit_price": 32.5,
+        "amount": 130.0
+      }
+    ]
   },
   "invoice_15.pdf": {
     "supplier": "Oakridge Electrical Ltd",
@@ -117,7 +337,27 @@
     "date": "2026-05-31",
     "net_total": 617.5,
     "vat": 123.5,
-    "total": 741.0
+    "total": 741.0,
+    "line_items": [
+      {
+        "description": "Labour (hours)",
+        "quantity": 1,
+        "unit_price": 45.0,
+        "amount": 45.0
+      },
+      {
+        "description": "Equipment hire",
+        "quantity": 5,
+        "unit_price": 95.0,
+        "amount": 475.0
+      },
+      {
+        "description": "Printing",
+        "quantity": 3,
+        "unit_price": 32.5,
+        "amount": 97.5
+      }
+    ]
   },
   "invoice_16.pdf": {
     "supplier": "Harbour Lane Catering",
@@ -125,7 +365,33 @@
     "date": "2026-11-08",
     "net_total": 705.0,
     "vat": 141.0,
-    "total": 846.0
+    "total": 846.0,
+    "line_items": [
+      {
+        "description": "Call-out fee",
+        "quantity": 5,
+        "unit_price": 60.0,
+        "amount": 300.0
+      },
+      {
+        "description": "Delivery",
+        "quantity": 2,
+        "unit_price": 15.0,
+        "amount": 30.0
+      },
+      {
+        "description": "Labour (hours)",
+        "quantity": 5,
+        "unit_price": 45.0,
+        "amount": 225.0
+      },
+      {
+        "description": "Maintenance",
+        "quantity": 1,
+        "unit_price": 150.0,
+        "amount": 150.0
+      }
+    ]
   },
   "invoice_17.pdf": {
     "supplier": "Millstone Office Supplies",
@@ -133,7 +399,21 @@
     "date": "2026-11-03",
     "net_total": 870.0,
     "vat": 174.0,
-    "total": 1044.0
+    "total": 1044.0,
+    "line_items": [
+      {
+        "description": "Call-out fee",
+        "quantity": 2,
+        "unit_price": 60.0,
+        "amount": 120.0
+      },
+      {
+        "description": "Maintenance",
+        "quantity": 5,
+        "unit_price": 150.0,
+        "amount": 750.0
+      }
+    ]
   },
   "invoice_18.pdf": {
     "supplier": "Northfield Plumbing Ltd",
@@ -141,7 +421,27 @@
     "date": "2026-10-18",
     "net_total": 650.0,
     "vat": 130.0,
-    "total": 780.0
+    "total": 780.0,
+    "line_items": [
+      {
+        "description": "Maintenance",
+        "quantity": 3,
+        "unit_price": 150.0,
+        "amount": 450.0
+      },
+      {
+        "description": "Labour (hours)",
+        "quantity": 3,
+        "unit_price": 45.0,
+        "amount": 135.0
+      },
+      {
+        "description": "Printing",
+        "quantity": 2,
+        "unit_price": 32.5,
+        "amount": 65.0
+      }
+    ]
   },
   "invoice_19.pdf": {
     "supplier": "Brightside Cleaning Services",
@@ -149,7 +449,15 @@
     "date": "2026-03-06",
     "net_total": 480.0,
     "vat": 96.0,
-    "total": 576.0
+    "total": 576.0,
+    "line_items": [
+      {
+        "description": "Materials",
+        "quantity": 4,
+        "unit_price": 120.0,
+        "amount": 480.0
+      }
+    ]
   },
   "invoice_20.pdf": {
     "supplier": "Millstone Office Supplies",
@@ -157,6 +465,20 @@
     "date": "2026-04-19",
     "net_total": 540.0,
     "vat": 108.0,
-    "total": 648.0
+    "total": 648.0,
+    "line_items": [
+      {
+        "description": "Maintenance",
+        "quantity": 2,
+        "unit_price": 150.0,
+        "amount": 300.0
+      },
+      {
+        "description": "Consultation",
+        "quantity": 3,
+        "unit_price": 80.0,
+        "amount": 240.0
+      }
+    ]
   }
 }

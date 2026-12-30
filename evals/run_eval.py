@@ -14,7 +14,7 @@ from app.services.document_reader import read_document
 from app.services.extractor import extract_invoice, extract_invoice_from_image
 
 # The fields that are scored.
-FIELDS = ["supplier", "invoice_number", "date", "net_total", "vat", "total"]
+FIELDS = ["supplier", "invoice_number", "date", "net_total", "vat", "total", "line_items"]
 # Amounts are compared as numbers with a small tolerance.
 MONEY_FIELDS = {"net_total", "vat", "total"}
 
@@ -23,14 +23,28 @@ MONEY_FIELDS = {"net_total", "vat", "total"}
 MIME_TYPES = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png"}
 
 
-# True if the predicted value matches the correct answer from the labels.
+# A document's lines are correct when the count matches and every line's numbers match.
+# Descriptions are not compared: the wording does not change any money, and exact-match
+# scoring of free text would punish harmless differences.
+def lines_correct(predicted, expected):
+    if len(predicted) != len(expected):
+        return False
+    # zip walks both lists in step: our line 1 against the true line 1, and so on
+    for item, truth in zip(predicted, expected):
+        for name in ("quantity", "unit_price", "amount"):
+            # predicted lines are objects (item.amount), true lines are dicts (truth["amount"])
+            if abs(getattr(item, name) - truth[name]) >= 0.005:
+                return False
+    return True
+
+
 def is_correct(field, predicted, expected):
+    if field == "line_items":
+        return lines_correct(predicted, expected)
     if field in MONEY_FIELDS:
         return abs(predicted - expected) < 0.005
     if field == "date":
-        # Labels store dates as text (YYYY-MM-DD), so convert before comparing.
         return predicted.isoformat() == expected
-    # Text: ignore upper/lower case and spaces at the ends.
     return predicted.strip().lower() == expected.strip().lower()
 
 
