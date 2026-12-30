@@ -5,6 +5,7 @@ import datetime
 
 from pydantic import BaseModel, Field, field_validator, model_validator
 
+from app.schemas.line_item import LineItem
 
 class Invoice(BaseModel):
     # min_length=1 rejects empty strings, which a model may return for a missing field.
@@ -19,6 +20,20 @@ class Invoice(BaseModel):
     # Amount including VAT. gt=0 means it must be above 0, which blocks empty
     # extractions where 0 + 0 = 0 would otherwise look correct.
     total: float = Field(gt=0)
+
+    # default_factory=list gives every invoice its own new empty list.
+    # Old invoices and tests without lines therefore still work.
+    line_items: list[LineItem] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def lines_add_up(self):
+        if self.line_items:  # an empty list counts as False, so no lines means no check
+            # sum() over a generator expression: a compact loop that yields each line's amount
+            lines_total = sum(item.amount for item in self.line_items)
+            # 5p tolerance, because rounding differences can add up across several lines
+            if abs(lines_total - self.net_total) > 0.05:
+                raise ValueError("line items do not add up to the net total")
+        return self
 
     # Runs after all the fields are valid, because it compares them with each other.
     @model_validator(mode="after")

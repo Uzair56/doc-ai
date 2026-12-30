@@ -14,7 +14,8 @@ SYSTEM_PROMPT = """You extract data from invoices.
 Reply with a single JSON object and nothing else.
 Fields: supplier (string), invoice_number (string), date (YYYY-MM-DD),
 net_total (number, before VAT), vat (number), total (number, including VAT).
-Convert dates to YYYY-MM-DD. Use plain numbers without currency symbols or commas."""
+Convert dates to YYYY-MM-DD. Use plain numbers without currency symbols or commas.
+Also include "line_items": a list with one object per invoice line, each with "description", "quantity", "unit_price" and "amount" (plain numbers). Use an empty list if there are no lines."""
 
 
 # The OpenAI client also works with compatible servers such as Ollama (via base_url).

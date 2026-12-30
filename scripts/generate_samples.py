@@ -122,6 +122,12 @@ for i in range(1, 21):
         "net_total": inv["net_total"],
         "vat": inv["vat"],
         "total": inv["total"],
+        # The true lines, in the order they appear on the invoice. The amount is
+        # recomputed with round() so it matches the printed value exactly.
+        "line_items": [
+            {"description": name, "quantity": qty, "unit_price": price, "amount": round(qty * price, 2)}
+            for name, qty, price in inv["lines"]
+        ],
     }
 
 # Write all the answers to one JSON file, used by the evals and the tests.

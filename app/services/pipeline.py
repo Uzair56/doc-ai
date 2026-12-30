@@ -10,7 +10,7 @@ from app import config
 from app.schemas.extraction import ExtractionResult
 from app.services.document_reader import UnsupportedDocumentError, read_document
 from app.services.extractor import extract_invoice, extract_invoice_from_image
-from app.services.review import REVIEW_FIELDS, fields_that_disagree
+from app.services.review import REVIEW_FIELDS, describe_value, fields_that_disagree
 
 # Image types that can be sent to the vision model. Other images (.tif, .bmp) are not
 # listed here, so they always use OCR.
@@ -70,8 +70,8 @@ def _verified(data: bytes, filename: str, mime: str) -> ExtractionResult:
         invoice=vision_invoice,
         method="both",
         needs_review=flagged,
-        # Also return what the OCR reader saw, so the reviewer can see both candidates.
-        alternatives={field: str(getattr(text_invoice, field)) for field in flagged},
+       # {key: value for ...} is a dictionary comprehension: one entry per flagged field
+        alternatives={field: describe_value(text_invoice, field) for field in flagged},
     )
 
 # Entry point, called by the API route.
