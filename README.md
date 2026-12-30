@@ -180,7 +180,7 @@ docker build -t doc-ai .                         # container image
 - [x] OCR for scans and photos
 - [x] Scan and photo test sets, vision extraction
 - [x] Confidence flags (cross-check of two readers)
-- [ ] Tesseract in the Docker image
+- [x] Tesseract in the Docker image
 - [ ] Harder test set (messy layouts, credit notes, missing VAT)
 - [ ] Line items
 - [ ] Review screen
